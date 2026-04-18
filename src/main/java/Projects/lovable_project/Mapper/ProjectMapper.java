@@ -1,6 +1,7 @@
 package Projects.lovable_project.Mapper;
 
 
+import Projects.lovable_project.dto.Member.MemberResponse;
 import Projects.lovable_project.dto.project.ProjectResponse;
 import Projects.lovable_project.dto.project.ProjectSummaryResponse;
 import Projects.lovable_project.entities.Project;
@@ -14,4 +15,6 @@ public interface ProjectMapper {
     ProjectResponse toProjectResponse(Project project);
 
     ProjectSummaryResponse toProjectSummaryResponse(Project project);
+
+
 }

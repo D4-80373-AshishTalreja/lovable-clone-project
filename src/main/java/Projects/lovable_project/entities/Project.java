@@ -15,7 +15,12 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "projects")
+@Table(name = "projects",
+        indexes = {
+                @Index(name = "idx_project_updated_at_desc",columnList = "updatedAt"),
+                @Index(name = "idx_project_deleted_at",columnList = "deletedAt")
+        }
+)
 @Builder
 @Getter
 @Setter

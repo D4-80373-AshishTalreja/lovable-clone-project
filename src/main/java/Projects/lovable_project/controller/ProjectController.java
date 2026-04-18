@@ -5,6 +5,7 @@ import Projects.lovable_project.dto.project.ProjectRequest;
 import Projects.lovable_project.dto.project.ProjectResponse;
 import Projects.lovable_project.dto.project.ProjectSummaryResponse;
 import Projects.lovable_project.service.ProjectService;
+import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,7 +26,7 @@ public class ProjectController {
         ProjectService projectService;
 
     @PostMapping("/createProject")
-    public ResponseEntity<ProjectResponse> createProject(@RequestBody ProjectRequest projectrequest){
+    public ResponseEntity<ProjectResponse> createProject(@RequestBody @Valid ProjectRequest projectrequest){
         Long userId = 1L;
         return ResponseEntity.status(HttpStatus.CREATED).body(projectService.createProject(userId,projectrequest));
     }
@@ -39,13 +40,13 @@ public class ProjectController {
         @GetMapping("/{id}")
         public ResponseEntity<ProjectResponse> getProjectById(@PathVariable Long id){
               Long userId = 1L;
-              return ResponseEntity.ok(projectService.getProject(id,userId));
+              return ResponseEntity.ok(projectService.getUserProjectsById(id,userId));
         }
 
-        @PatchMapping()
-        public ResponseEntity<ProjectResponse> updateProject(@PathVariable Long id,@RequestBody ProjectRequest projectRequest){
+        @PatchMapping("/{id}")
+        public ResponseEntity<ProjectResponse> updateProject(@PathVariable Long id,@RequestBody @Valid ProjectRequest projectRequest){
             Long userId = 1L;
-            return ResponseEntity.status(HttpStatus.OK).body(projectService.updateProject(projectRequest,userId));
+            return ResponseEntity.status(HttpStatus.OK).body(projectService.updateProject(id,projectRequest,userId));
         }
 
         @DeleteMapping("/{id}")

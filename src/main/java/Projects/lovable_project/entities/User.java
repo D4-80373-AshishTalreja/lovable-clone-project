@@ -24,12 +24,10 @@ public class User {
     String passwordHash;
     String name;
     String avatoarUrl;
-
     @CreationTimestamp
     Instant createdAt;
     @UpdateTimestamp
     Instant updatedAt;
     Instant deletedAt;
-
 
 }

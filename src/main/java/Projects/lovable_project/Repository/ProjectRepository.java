@@ -8,16 +8,29 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import javax.swing.text.html.Option;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ProjectRepository extends JpaRepository<Project,Long> {
+    @Query("""
+                SELECT p FROM Project p
+                WHERE p.owner.id = :userId
+                AND p.deletedAt IS NULL
+                ORDER BY p.createdAt DESC
+            """)
+    List<Project> findAllProjects(@Param("userId") Long userId);
+
 
     @Query("""
                 SELECT p FROM Project p
-                WHERE p.owner_id = :userId
-                AND DELETED_AT IS NULL
-                ORDER BY DESC
+                LEFT JOIN FETCH p.owner
+                WHERE p.id = :projectId
+                AND p.deletedAt IS NULL
+                AND p.owner.id = :userId
             """)
-    List<Project> findAllProjects(@Param("userId") Long userId);
+    Optional<Project> findAccessibleProjectBtyId(@Param("projectId") Long projectId,
+                                                 @Param("userId") Long userId);
+
 }

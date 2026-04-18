@@ -4,6 +4,7 @@ package Projects.lovable_project.controller;
 import Projects.lovable_project.dto.Member.InviteMemberRequest;
 import Projects.lovable_project.dto.Member.MemberResponse;
 import Projects.lovable_project.service.ProjectMemberService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -15,43 +16,44 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/ap/projects/{projectId}/members")
+@RequestMapping("/api/projects/{projectId}/members")
 @AllArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE,makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PeojectMemberController {
 
-          ProjectMemberService projectMemberService;
-         @GetMapping
-         public ResponseEntity<List<MemberResponse>> getMemberResponse(@PathVariable Long projectId ){
-                Long userId = 1L;
-                return ResponseEntity.ok(projectMemberService.getProjectMembers(projectId,userId));
-         }
+    ProjectMemberService projectMemberService;
 
-         @PostMapping
-            public ResponseEntity<MemberResponse> inviteMember(
-                    @PathVariable Long projectId,
-                    @RequestBody InviteMemberRequest request
-         ){
-                Long userId = 1L;
-                return  ResponseEntity.status(HttpStatus.CREATED)
-                        .body(projectMemberService.inviteMember(projectId,userId,request));
-         }
+    @GetMapping
+    public ResponseEntity<List<MemberResponse>> getMemberResponse(@PathVariable Long projectId) {
+        Long userId = 1L;
+        return ResponseEntity.ok(projectMemberService.getProjectMembers(projectId, userId));
+    }
 
-         @PatchMapping("/{memberId}")
-        public ResponseEntity<MemberResponse> updateMemberRole(
-                @PathVariable Long memberId,
-                @PathVariable Long projectId,
-                @RequestBody  InviteMemberRequest request
-         ){
-                 return ResponseEntity.ok(projectMemberService.updateMemberDetails(memberId,projectId,request));
-         }
+    @PostMapping
+    public ResponseEntity<MemberResponse> inviteMember(
+            @PathVariable Long projectId,
+            @RequestBody InviteMemberRequest request
+    ) {
+        Long userId = 1L;
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(projectMemberService.inviteMember(projectId, userId, request));
+    }
+
+    @PatchMapping("/{memberId}")
+    public ResponseEntity<MemberResponse> updateMemberRole(
+            @PathVariable Long memberId,
+            @PathVariable Long projectId,
+            @RequestBody @Valid InviteMemberRequest request
+    ) {
+        return ResponseEntity.ok(projectMemberService.updateMemberDetails(memberId, projectId, request));
+    }
 
 
     @DeleteMapping("/{memberId}")
     public ResponseEntity<MemberResponse> deleteMemberRole(
             @PathVariable Long memberId,
             @PathVariable Long projectId
-    ){
-        return ResponseEntity.ok(projectMemberService.deleteMemberDetails(memberId,projectId));
+    ) {
+        return ResponseEntity.ok(projectMemberService.deleteMemberDetails(memberId, projectId));
     }
 }

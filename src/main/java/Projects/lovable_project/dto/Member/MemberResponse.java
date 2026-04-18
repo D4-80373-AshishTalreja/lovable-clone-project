@@ -9,7 +9,7 @@ public record MemberResponse(
         Long userId,
         String email,
         String name,
-        String avatarUrl,
+        String avatoarUrl,
         ProjectRole projectRole,
         Instant invitedAt
 ) {

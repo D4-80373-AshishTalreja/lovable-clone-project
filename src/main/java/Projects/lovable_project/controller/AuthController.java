@@ -24,7 +24,7 @@ public class AuthController {
    }
 
    @PostMapping("/login")
-   public ResponseEntity<AuthResponce> login(@RequestBody LongRequest request){
+   public ResponseEntity<AuthResponce> login(@RequestBody LoginRequest request){
       return ResponseEntity.ok(authService.Login(request));
    }
    @GetMapping("/me")
